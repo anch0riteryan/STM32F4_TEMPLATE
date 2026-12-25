@@ -1,4 +1,4 @@
-#include <user.h>
+#include <app.h>
 #include <stdio.h>
 #include <string.h>
 #include <stm32f4xx_hal.h>
@@ -9,8 +9,9 @@
 #include <FreeRTOS_CLI.h>
 
 static BaseType_t prvHelloCommand (char *write_buf, size_t write_buf_len, const char *cmd_str) {
-	(void)cmd_str;
-	snprintf(write_buf, write_buf_len, "hello from FreeRTOS CLI\r\n");
+	(void) cmd_str;
+	snprintf (write_buf, write_buf_len, "hello from FreeRTOS CLI\r\n");
+
 	return pdFALSE;
 }
 

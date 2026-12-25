@@ -9,23 +9,24 @@ ARFLAGS := rcs
 USE_FREERTOS := true
 
 # CMSIS
-CMSIS_PATH   := ./../../../CMSIS_6/CMSIS
+CMSIS_PATH   := ./../../CMSIS_6/CMSIS
 
-CHIPSET_PATH := ./../../STM32CubeF4/Drivers/CMSIS/Device/ST/STM32F4xx
+CHIPSET_PATH := ./../../st_dev_pack/STM32CubeF4/Drivers/CMSIS/Device/ST/STM32F4xx
 STARTUP_PATH := $(CHIPSET_PATH)/Source/Templates/gcc
 SYSTEM_PATH  := $(CHIPSET_PATH)/Source/Templates
-HAL_PATH     := ./../../STM32CubeF4/Drivers/STM32F4xx_HAL_Driver
-LD_PATH      := ./../../STM32F4_LD
+HAL_PATH     := ./../../st_dev_pack/STM32CubeF4/Drivers/STM32F4xx_HAL_Driver
+
+LD_PATH      := ./../../st_dev_pack/STM32F4_LD
 
 # ARM_MATH support
-CMSIS_DSP_PATH := ./../../../CMSIS-DSP
+CMSIS_DSP_PATH := ./../../CMSIS-DSP
 
 # FreeRTOS kernel path
-FREERTOS_PATH := ./../../../FreeRTOSv202406.01-LTS/FreeRTOS-LTS/FreeRTOS/FreeRTOS-Kernel
-FREERTOS_CLI_PATH := ./../../../FreeRTOS/FreeRTOS-Plus/Source/FreeRTOS-Plus-CLI
+FREERTOS_PATH     := ./../../FreeRTOS-LTS/FreeRTOS/FreeRTOS-Kernel
+FREERTOS_CLI_PATH := ./../../FreeRTOS/FreeRTOS-Plus/Source/FreeRTOS-Plus-CLI
 
 # Drivers path
-DRIVER_PATH := ./../../../drivers
+DRIVER_PATH := ./../../drivers
 
 # apps source folder
 SRC_PATH := ./src
@@ -80,6 +81,7 @@ headers += $(shell find $(INC_PATH) -name *.h)
 headers += $(shell find $(SRC_PATH) -name *.h)
 src := $(shell find $(SRC_PATH) -name *.c)
 obj += $(patsubst $(SRC_PATH)/%.c, $(OBJ_PATH)/%.o, $(src))
+
 APP_INC := $(foreach \
 	inc,\
 	$(sort $(dir $(src)) $(dir $(headers))),\
@@ -97,9 +99,9 @@ CFLAGS += -DSTM32F429xx
 CFLAGS += -DARM_MATH_CM4F
 CFLAGS += \
 	-I$(CMSIS_PATH)/Core/Include \
-	-I$(CHIPSET_PATH)/Include \
 	-I$(CMSIS_DSP_PATH)/Include \
 	-I$(CMSIS_DSP_PATH)/PrivateInclude \
+	-I$(CHIPSET_PATH)/Include \
 	-I$(HAL_PATH)/Inc \
 	-I$(FREERTOS_PATH)/include \
 	-I$(FREERTOS_PATH)/portable/GCC/ARM_CM4F \
